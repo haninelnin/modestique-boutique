@@ -2500,7 +2500,7 @@ button:focus-visible {
     to { opacity: 1; translate: 0 0; }
 }
 @keyframes mbHeroImage {
-    from { opacity: .35; transform: scale(1.06); }
+    from { opacity: 1; transform: scale(1.04); }
     to { opacity: 1; transform: scale(1); }
 }
 @keyframes mbScrollEntrance {
@@ -2510,4 +2510,51 @@ button:focus-visible {
 @keyframes mbCardEntrance {
     from { opacity: 0; translate: 0 16px; }
     to { opacity: 1; translate: 0 0; }
+}
+
+/* MOBILE NAVIGATION — EDITORIAL STYLE */
+@media (max-width: 1000px) {
+    .navbar { position: relative; }
+    .nav-links {
+        top: 100%; left: 0; right: 0;
+        padding: 12px 28px 24px; gap: 0;
+        background: #faf8f5; color: #2d2725;
+        border: none; border-radius: 0;
+        box-shadow: 0 16px 30px rgba(0,0,0,.08);
+        max-height: calc(100vh - var(--header-height));
+        max-height: calc(100dvh - var(--header-height));
+    }
+    .nav-links.is-open { display: flex; animation: mobileMenuEntrance 350ms ease both; }
+    .nav-link {
+        padding: 15px 0; border-radius: 0;
+        border-bottom: 1px solid #e2dbd4;
+        font-family: var(--font-heading); font-size: 21px;
+        font-weight: 400; letter-spacing: 0; text-transform: none;
+    }
+    .mobile-explore {
+        margin-top: 20px; padding: 13px 18px;
+        border-radius: 0; border: 1px solid var(--color-accent);
+        background: transparent; color: var(--color-accent);
+        font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .menu-toggle { width: 44px; height: 44px; border-radius: 50%; }
+}
+@keyframes mobileMenuEntrance {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* HERO ARROW — identical on desktop and mobile */
+.hero-primary-btn > span[aria-hidden="true"] {
+    position: relative; display: inline-block; flex-shrink: 0;
+    width: 12px; height: 12px; font-size: 0;
+}
+.hero-primary-btn > span[aria-hidden="true"]::before {
+    content: ""; position: absolute; width: 7px; height: 7px;
+    top: 1px; right: 1px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+}
+.hero-primary-btn > span[aria-hidden="true"]::after {
+    content: ""; position: absolute; width: 11px; height: 1.5px;
+    top: 5px; left: 0; background: currentColor; transform: rotate(-45deg);
 }
