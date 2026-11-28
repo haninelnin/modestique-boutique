@@ -1024,3 +1024,53 @@ prefersReducedMotion.addEventListener(
     }
 
 );
+// Boutique location — load the map only when approaching the section.
+(() => {
+    const container = document.getElementById("mb-boutique-map");
+    const status = document.getElementById("mb-map-status");
+    if (!container || !status) return;
+    const apiKey = "texU5ROiUMpecQTgW8kN";
+    const coordinates = [35.393694, 33.569222]; // longitude, latitude
+    const mapId = "01a223e9-078e-7c09-9b64-9944e91633f5";
+    async function loadMap() {
+        try {
+            const base = "https://unpkg.com/maplibre-gl@4.7.1/dist/";
+            const stylesheet = document.createElement("link");
+            stylesheet.rel = "stylesheet";
+            stylesheet.href = base + "maplibre-gl.css";
+            const script = document.createElement("script");
+            script.src = base + "maplibre-gl.js";
+            await Promise.all([stylesheet, script].map(element => new Promise((resolve, reject) => {
+                element.onload = resolve;
+                element.onerror = reject;
+                document.head.appendChild(element);
+            })));
+            const map = new maplibregl.Map({
+                container,
+                style: `https://api.maptiler.com/maps/${mapId}/style.json?key=${encodeURIComponent(apiKey)}`,
+                center: coordinates,
+                zoom: 17,
+                scrollZoom: false,
+                attributionControl: true
+            });
+            map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+            const marker = document.createElement("div");
+            marker.className = "mb-map-marker";
+            marker.innerHTML = '<span>Modestique Boutique</span><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 1C8 1 1 8 1 17c0 11 16 24 16 24s16-13 16-24C33 8 26 1 17 1Z" fill="#754E60" stroke="white" stroke-width="2"/><circle cx="17" cy="16" r="5" fill="white"/></svg>';
+            new maplibregl.Marker({ element: marker, anchor: "bottom" }).setLngLat(coordinates).addTo(map);
+            map.once("load", () => { status.hidden = true; });
+            map.on("error", () => { if (!map.loaded() && !status.hidden) status.textContent = "Map unavailable. Use Get directions to find us."; });
+        } catch (error) {
+            status.textContent = "Map unavailable. Use Get directions to find us.";
+        }
+    }
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                observer.disconnect();
+                loadMap();
+            }
+        }, { rootMargin: "200px" });
+        observer.observe(container);
+    } else { loadMap(); }
+})();
