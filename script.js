@@ -7,7 +7,6 @@ const navLinks = document.querySelector(".nav-links");
 const navbar = document.querySelector(".navbar");
 
 function setMenuState(isOpen) {
-
     navLinks.classList.toggle("is-open", isOpen);
 
     menuToggle.setAttribute(
@@ -23,45 +22,34 @@ function setMenuState(isOpen) {
     );
 }
 
-
-// Toggle the mobile menu
+// Toggle mobile menu
 
 menuToggle.addEventListener("click", () => {
-
     const isOpen =
         menuToggle.getAttribute("aria-expanded") === "true";
 
     setMenuState(!isOpen);
-
 });
-
 
 // Close menu when a navigation link is clicked
 
 navLinks.querySelectorAll("a").forEach(link => {
-
     link.addEventListener("click", () => {
         setMenuState(false);
     });
-
 });
-
 
 // Close menu when clicking outside
 
 document.addEventListener("click", event => {
-
     if (!navbar.contains(event.target)) {
         setMenuState(false);
     }
-
 });
-
 
 // Close menu when pressing Escape
 
 document.addEventListener("keydown", event => {
-
     if (
         event.key === "Escape" &&
         menuToggle.getAttribute("aria-expanded") === "true"
@@ -69,22 +57,19 @@ document.addEventListener("keydown", event => {
         setMenuState(false);
         menuToggle.focus();
     }
-
 });
-
 
 // Reset mobile menu when switching to desktop
 
-const desktopScreen = window.matchMedia("(min-width: 1001px)");
+const desktopScreen = window.matchMedia(
+    "(min-width: 1001px)"
+);
 
 desktopScreen.addEventListener("change", event => {
-
     if (event.matches) {
         setMenuState(false);
     }
-
 });
-
 
 
 // =========================================
@@ -105,11 +90,9 @@ const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
 );
 
-
-// Check if a video is in fullscreen or Picture-in-Picture
+// Check fullscreen or Picture-in-Picture
 
 function isFilmFullscreen(video) {
-
     const fullscreenElement =
         document.fullscreenElement ||
         document.webkitFullscreenElement;
@@ -125,27 +108,21 @@ function isFilmFullscreen(video) {
             )
         )
     );
-
 }
-
 
 // Pause a video
 
 function pauseFilm(card) {
-
     const video = card.querySelector("video");
 
     if (document.pictureInPictureElement !== video) {
         video.pause();
     }
-
 }
-
 
 // Play a video
 
 function playFilm(card) {
-
     if (
         document.pictureInPictureElement &&
         document.pictureInPictureElement !== card.querySelector("video")
@@ -157,12 +134,10 @@ function playFilm(card) {
 
     // Pause all other videos
 
-    filmCards.forEach((otherCard) => {
-
+    filmCards.forEach(otherCard => {
         if (otherCard !== card) {
             pauseFilm(otherCard);
         }
-
     });
 
     // Start playback
@@ -170,17 +145,14 @@ function playFilm(card) {
     video.play().catch(() => {
         // Manual video controls remain available
     });
-
 }
-
 
 
 // =========================================
 // 03. VIDEO INTERACTIONS
 // =========================================
 
-filmCards.forEach((card) => {
-
+filmCards.forEach(card => {
     const video = card.querySelector("video");
 
     // Keep native browser controls enabled,
@@ -189,11 +161,9 @@ filmCards.forEach((card) => {
     video.controls = true;
     video.disablePictureInPicture = false;
 
-
     // Play video when hovering
 
     card.addEventListener("pointerenter", event => {
-
         if (
             supportsHover.matches &&
             event.pointerType === "mouse" &&
@@ -201,40 +171,29 @@ filmCards.forEach((card) => {
         ) {
             playFilm(card);
         }
-
     });
-
 
     // Pause video when leaving
 
     card.addEventListener("pointerleave", event => {
-
         if (
             event.pointerType === "mouse" &&
             !isFilmFullscreen(video)
         ) {
             pauseFilm(card);
         }
-
     });
-
 
     // Pause other videos during playback
 
     video.addEventListener("play", () => {
-
         filmCards.forEach(otherCard => {
-
             if (otherCard !== card) {
                 pauseFilm(otherCard);
             }
-
         });
-
     });
-
 });
-
 
 
 // =========================================
@@ -255,14 +214,12 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
             Math.min(filmTrack.scrollLeft, maxScroll)
         );
 
-
         // Disable arrows at the beginning and end
 
         filmPrev.disabled = currentScroll <= 2;
 
         filmNext.disabled =
             currentScroll >= maxScroll - 2;
-
 
         // Update gallery progress indicator
 
@@ -281,11 +238,9 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
         filmProgress.style.width = `${progressWidth}%`;
 
         filmProgress.style.left = `${progressPosition}%`;
-
     }
 
-
-    // Scroll to the previous or next video
+    // Scroll to previous or next video
 
     function scrollFilms(direction) {
 
@@ -302,17 +257,13 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
             firstCard.getBoundingClientRect().width + gap;
 
         filmTrack.scrollBy({
-
             left: direction * scrollAmount,
 
             behavior: prefersReducedMotion.matches
                 ? "auto"
                 : "smooth"
-
         });
-
     }
-
 
     // Previous arrow
 
@@ -320,13 +271,11 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
         scrollFilms(-1);
     });
 
-
     // Next arrow
 
     filmNext.addEventListener("click", () => {
         scrollFilms(1);
     });
-
 
     // Update navigation while scrolling
 
@@ -336,7 +285,6 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
         { passive: true }
     );
 
-
     // Update navigation when screen size changes
 
     window.addEventListener(
@@ -345,9 +293,7 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
     );
 
     updateFilmNavigation();
-
 }
-
 
 
 // =========================================
@@ -357,10 +303,8 @@ if (filmTrack && filmPrev && filmNext && filmProgress) {
 if ("IntersectionObserver" in window) {
 
     const filmObserver = new IntersectionObserver(
-
-        (entries) => {
-
-            entries.forEach((entry) => {
+        entries => {
+            entries.forEach(entry => {
 
                 const video =
                     entry.target.querySelector("video");
@@ -369,40 +313,26 @@ if ("IntersectionObserver" in window) {
                     !entry.isIntersecting &&
                     !isFilmFullscreen(video)
                 ) {
-
                     pauseFilm(entry.target);
-
                 }
-
             });
-
         },
 
         { threshold: 0 }
-
     );
 
-    filmCards.forEach((card) => {
-
+    filmCards.forEach(card => {
         filmObserver.observe(card);
-
     });
-
 }
 
-
-// Pause videos when leaving the browser tab
+// Pause videos when leaving browser tab
 
 document.addEventListener("visibilitychange", () => {
-
     if (document.hidden) {
-
         filmCards.forEach(pauseFilm);
-
     }
-
 });
-
 
 
 // =========================================
@@ -423,10 +353,9 @@ const collectionCloseButton =
 
 let collectionPreviousOverflow = "";
 
-
 // Open full image
 
-collectionExpandButtons.forEach((button) => {
+collectionExpandButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
@@ -445,48 +374,34 @@ collectionExpandButtons.forEach((button) => {
         collectionLightbox.showModal();
 
         document.body.style.overflow = "hidden";
-
     });
-
 });
 
-
-// Close using the X button
+// Close using X button
 
 collectionCloseButton.addEventListener("click", () => {
-
     collectionLightbox.close();
-
 });
 
+// Close by clicking outside image
 
-// Close by clicking outside the image
-
-collectionLightbox.addEventListener("click", (event) => {
-
+collectionLightbox.addEventListener("click", event => {
     if (event.target === collectionLightbox) {
-
         collectionLightbox.close();
-
     }
-
 });
 
-
-// Restore scrolling whenever the viewer closes
+// Restore scrolling whenever viewer closes
 
 collectionLightbox.addEventListener("close", () => {
-
     document.body.style.overflow =
         collectionPreviousOverflow;
-
 });
 
 
-
-// ==========================================
+// =========================================
 // 07. JOURNAL — ARTICLE SWITCHING & READ MORE
-// ==========================================
+// =========================================
 
 (() => {
 
@@ -516,7 +431,6 @@ collectionLightbox.addEventListener("close", () => {
 
     let currentArticle = 0;
 
-
     // ======================================
     // COLLAPSE ARTICLE
     // ======================================
@@ -533,18 +447,24 @@ collectionLightbox.addEventListener("close", () => {
 
         fullText.hidden = true;
 
-        button.setAttribute("aria-expanded", "false");
+        button.setAttribute(
+            "aria-expanded",
+            "false"
+        );
 
         button.querySelector(
             ".journal-button-text"
         ).textContent = "Read full article";
 
+        // Keep SVG arrow instead of Unicode emoji
+
         button.querySelector(
-            ".journal-button-arrow"
-        ).textContent = "↗";
-
+            ".journal-button-arrow svg path"
+        ).setAttribute(
+            "d",
+            "M4 12 12 4M5 4h7v7"
+        );
     }
-
 
     // ======================================
     // DISPLAY SELECTED ARTICLE
@@ -561,7 +481,6 @@ collectionLightbox.addEventListener("close", () => {
 
             article.hidden =
                 articleIndex !== currentArticle;
-
         });
 
         currentCounter.textContent = String(
@@ -571,32 +490,25 @@ collectionLightbox.addEventListener("close", () => {
         totalCounter.textContent = String(
             articles.length
         ).padStart(2, "0");
-
     }
-
 
     // ======================================
     // PREVIOUS / NEXT ARTICLE
     // ======================================
 
     previousButton.addEventListener("click", () => {
-
         showArticle(currentArticle - 1);
-
     });
 
     nextButton.addEventListener("click", () => {
-
         showArticle(currentArticle + 1);
-
     });
-
 
     // ======================================
     // READ FULL ARTICLE / READ LESS
     // ======================================
 
-    articles.forEach((article) => {
+    articles.forEach(article => {
 
         const button = article.querySelector(
             ".journal-read-button"
@@ -638,21 +550,23 @@ collectionLightbox.addEventListener("close", () => {
 
                 buttonText.textContent = "Read less";
 
-                buttonArrow.textContent = "↑";
+                // Change SVG path to upward arrow
 
+                buttonArrow.querySelector(
+                    "svg path"
+                ).setAttribute(
+                    "d",
+                    "M8 13V3M3 8l5-5 5 5"
+                );
             }
-
         });
-
     });
-
 
     // Initialize first article
 
     showArticle(0);
 
 })();
-
 
 
 // =========================================
@@ -671,7 +585,6 @@ if (heroHeader && heroBanner) {
             heroBanner.getBoundingClientRect().bottom
                 <= heroHeader.offsetHeight
         );
-
     }
 
     window.addEventListener(
@@ -691,9 +604,7 @@ if (heroHeader && heroBanner) {
     );
 
     updateHeroHeader();
-
 }
-
 
 
 // =========================================
@@ -703,7 +614,6 @@ if (heroHeader && heroBanner) {
 const collectionTabs = Array.from(
     document.querySelectorAll(".collection-tab")
 );
-
 
 function selectCollectionTab(selectedTab) {
 
@@ -724,11 +634,9 @@ function selectCollectionTab(selectedTab) {
         document.getElementById(
             tab.getAttribute("aria-controls")
         ).hidden = !selected;
-
     });
 
-
-    // Animate the newly selected collection
+    // Animate newly selected collection
 
     if (changed) {
 
@@ -737,20 +645,14 @@ function selectCollectionTab(selectedTab) {
         );
 
         animateCollectionPanel(selectedPanel);
-
     }
-
 }
-
 
 collectionTabs.forEach((tab, index) => {
 
     tab.addEventListener("click", () => {
-
         selectCollectionTab(tab);
-
     });
-
 
     // Keyboard navigation
 
@@ -780,7 +682,6 @@ collectionTabs.forEach((tab, index) => {
         } else {
 
             return;
-
         }
 
         event.preventDefault();
@@ -788,11 +689,8 @@ collectionTabs.forEach((tab, index) => {
         selectCollectionTab(collectionTabs[next]);
 
         collectionTabs[next].focus();
-
     });
-
 });
-
 
 
 // =========================================
@@ -801,8 +699,7 @@ collectionTabs.forEach((tab, index) => {
 
 let mbScrollObserver;
 
-
-// Elements that will animate when scrolling
+// Elements that animate when scrolling
 
 const mbScrollTargets = document.querySelectorAll(
 
@@ -823,10 +720,7 @@ const mbScrollTargets = document.querySelectorAll(
     ".collection-panel:not([hidden]) .collection-gallery, " +
 
     ".collection-panel:not([hidden]) .collection-list"
-
 );
-
-
 
 // =========================================
 // REVEAL AN ELEMENT
@@ -834,27 +728,22 @@ const mbScrollTargets = document.querySelectorAll(
 
 function revealScrollElement(element) {
 
-    // Remove the waiting state
+    // Remove waiting state
 
     element.classList.remove(
         "mb-scroll-pending"
     );
 
-
-    // Start the animation
+    // Start animation
 
     element.classList.add(
         "mb-scroll-enter"
     );
 
-
-    // Stop observing after the animation starts
+    // Stop observing after animation starts
 
     mbScrollObserver?.unobserve(element);
-
 }
-
-
 
 // =========================================
 // SCROLL OBSERVER
@@ -875,28 +764,19 @@ if (
                     entry.isIntersecting &&
                     entry.intersectionRatio > 0
                 ) {
-
                     revealScrollElement(entry.target);
-
                 }
-
             });
-
         },
 
         {
-
-            // Wait until the content is further
-            // inside the visible screen.
+            // Wait until content reaches visible screen
 
             rootMargin: "0px 0px -25% 0px",
 
             threshold: 0.001
-
         }
-
     );
-
 
     // Prepare every animated element
 
@@ -907,19 +787,16 @@ if (
         );
 
         mbScrollObserver.observe(element);
-
     });
-
 }
-
 
 
 // =========================================
 // 11. COLLECTION SWITCHING ANIMATIONS
 // =========================================
 
-// Replay the outfit card animations whenever
-// the visitor switches between Women and Little Ones.
+// Replay outfit animations when switching
+// between Women and Little Ones.
 
 function animateCollectionPanel(panel) {
 
@@ -930,36 +807,28 @@ function animateCollectionPanel(panel) {
         return;
     }
 
-
     const animatedElements = panel.querySelectorAll(
-
         ".collection-gallery, .collection-list"
-
     );
-
 
     animatedElements.forEach(element => {
 
-        // Stop any previous observation
+        // Stop previous observation
 
         mbScrollObserver?.unobserve(element);
 
-
-        // Reset the previous animation
+        // Reset previous animation
 
         element.classList.remove(
             "mb-scroll-enter",
             "mb-scroll-pending"
         );
 
-
-        // Allow the browser to restart the animation
+        // Allow browser to restart animation
 
         void element.offsetWidth;
 
-
-        // If the content is still below the visible
-        // screen, wait until the visitor reaches it.
+        // Wait if content is below visible screen
 
         if (
             mbScrollObserver &&
@@ -976,13 +845,9 @@ function animateCollectionPanel(panel) {
         } else {
 
             revealScrollElement(element);
-
         }
-
     });
-
 }
-
 
 
 // =========================================
@@ -997,11 +862,9 @@ prefersReducedMotion.addEventListener(
 
         if (!event.matches) return;
 
-
         // Stop scroll animations
 
         mbScrollObserver?.disconnect();
-
 
         // Make all content immediately visible
 
@@ -1012,65 +875,196 @@ prefersReducedMotion.addEventListener(
         ).forEach(element => {
 
             element.classList.remove(
-
                 "mb-scroll-pending",
-
                 "mb-scroll-enter"
+            );
+        });
+    }
+);
 
+
+// =========================================
+// 13. BOUTIQUE LOCATION — CUSTOM MAP
+// =========================================
+
+// Load map only when approaching the section.
+
+(() => {
+
+    const container =
+        document.getElementById("mb-boutique-map");
+
+    const status =
+        document.getElementById("mb-map-status");
+
+    if (!container || !status) return;
+
+    const apiKey = "texU5ROiUMpecQTgW8kN";
+
+    const coordinates = [
+        35.393694,
+        33.569222
+    ];
+
+    const mapId =
+        "01a223e9-078e-7c09-9b64-9944e91633f5";
+
+    async function loadMap() {
+
+        try {
+
+            const base =
+                "https://unpkg.com/maplibre-gl@4.7.1/dist/";
+
+            const stylesheet =
+                document.createElement("link");
+
+            stylesheet.rel = "stylesheet";
+
+            stylesheet.href =
+                base + "maplibre-gl.css";
+
+            const script =
+                document.createElement("script");
+
+            script.src =
+                base + "maplibre-gl.js";
+
+            await Promise.all(
+
+                [stylesheet, script].map(element =>
+
+                    new Promise((resolve, reject) => {
+
+                        element.onload = resolve;
+
+                        element.onerror = reject;
+
+                        document.head.appendChild(element);
+                    })
+                )
             );
 
-        });
+            // Initialize custom MapTiler map
 
-    }
-
-);
-// Boutique location — load the map only when approaching the section.
-(() => {
-    const container = document.getElementById("mb-boutique-map");
-    const status = document.getElementById("mb-map-status");
-    if (!container || !status) return;
-    const apiKey = "texU5ROiUMpecQTgW8kN";
-    const coordinates = [35.393694, 33.569222]; // longitude, latitude
-    const mapId = "01a223e9-078e-7c09-9b64-9944e91633f5";
-    async function loadMap() {
-        try {
-            const base = "https://unpkg.com/maplibre-gl@4.7.1/dist/";
-            const stylesheet = document.createElement("link");
-            stylesheet.rel = "stylesheet";
-            stylesheet.href = base + "maplibre-gl.css";
-            const script = document.createElement("script");
-            script.src = base + "maplibre-gl.js";
-            await Promise.all([stylesheet, script].map(element => new Promise((resolve, reject) => {
-                element.onload = resolve;
-                element.onerror = reject;
-                document.head.appendChild(element);
-            })));
             const map = new maplibregl.Map({
+
                 container,
+
                 style: `https://api.maptiler.com/maps/${mapId}/style.json?key=${encodeURIComponent(apiKey)}`,
+
                 center: coordinates,
+
                 zoom: 17,
+
                 scrollZoom: false,
+
                 attributionControl: true
             });
-            map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-            const marker = document.createElement("div");
+
+            // Map zoom controls
+
+            map.addControl(
+
+                new maplibregl.NavigationControl({
+                    showCompass: false
+                }),
+
+                "top-right"
+            );
+
+            // Custom boutique marker
+
+            const marker =
+                document.createElement("div");
+
             marker.className = "mb-map-marker";
-            marker.innerHTML = '<span>Modestique Boutique</span><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 1C8 1 1 8 1 17c0 11 16 24 16 24s16-13 16-24C33 8 26 1 17 1Z" fill="#754E60" stroke="white" stroke-width="2"/><circle cx="17" cy="16" r="5" fill="white"/></svg>';
-            new maplibregl.Marker({ element: marker, anchor: "bottom" }).setLngLat(coordinates).addTo(map);
-            map.once("load", () => { status.hidden = true; });
-            map.on("error", () => { if (!map.loaded() && !status.hidden) status.textContent = "Map unavailable. Use Get directions to find us."; });
+
+            marker.innerHTML = `
+                <span>Modestique Boutique</span>
+
+                <svg viewBox="0 0 34 42" aria-hidden="true">
+
+                    <path
+                        d="M17 1C8 1 1 8 1 17c0 11 16 24 16 24s16-13 16-24C33 8 26 1 17 1Z"
+                        fill="#754E60"
+                        stroke="white"
+                        stroke-width="2"
+                    />
+
+                    <circle
+                        cx="17"
+                        cy="16"
+                        r="5"
+                        fill="white"
+                    />
+
+                </svg>
+            `;
+
+            new maplibregl.Marker({
+
+                element: marker,
+
+                anchor: "bottom"
+
+            })
+
+                .setLngLat(coordinates)
+
+                .addTo(map);
+
+            // Hide loading message
+
+            map.once("load", () => {
+
+                status.hidden = true;
+            });
+
+            // Handle map loading errors
+
+            map.on("error", () => {
+
+                if (!map.loaded() && !status.hidden) {
+
+                    status.textContent =
+                        "Map unavailable. Use Get directions to find us.";
+                }
+            });
+
         } catch (error) {
-            status.textContent = "Map unavailable. Use Get directions to find us.";
+
+            status.textContent =
+                "Map unavailable. Use Get directions to find us.";
         }
     }
+
+    // Lazy-load map when approaching its section
+
     if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) {
-                observer.disconnect();
-                loadMap();
-            }
-        }, { rootMargin: "200px" });
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                if (
+                    entries.some(entry => entry.isIntersecting)
+                ) {
+
+                    observer.disconnect();
+
+                    loadMap();
+                }
+            },
+
+            { rootMargin: "200px" }
+        );
+
         observer.observe(container);
-    } else { loadMap(); }
+
+    } else {
+
+        loadMap();
+    }
+
 })();
