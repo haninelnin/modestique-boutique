@@ -1734,7 +1734,7 @@ button:focus-visible {
     display: flex;
     align-items: center;
 
-    background-image: url("assets/images/banner.jpeg");
+    background-image: url("assets/images/banner.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
