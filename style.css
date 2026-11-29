@@ -2575,3 +2575,13 @@ button:focus-visible {
 .mb-map-marker span { background: #754e60; color: white; padding: 7px 12px; border-radius: 4px; font: 600 12px/1.4 Arial, sans-serif; white-space: nowrap; box-shadow: 0 2px 8px #0002; }
 .mb-map-marker svg { display: block; width: 34px; height: 42px; filter: drop-shadow(0 2px 3px #0003); }
 @media (max-width: 768px) { .mb-location { width: calc(100% - 32px); grid-template-columns: 1fr; margin: 48px auto; } .mb-location-map-wrap { min-height: 360px; } }
+
+
+/* Consistent vector arrows on all devices */
+svg.mb-arrow-icon, .mb-whatsapp-btn svg.mb-arrow-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.12em;
+    flex-shrink: 0;
+}
